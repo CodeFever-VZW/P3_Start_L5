@@ -18,7 +18,7 @@ def bewaar_producten(producten):
 
 
 def haal_producten_op():
-    basis_url = "https://shop.codefever.rocks/collections/all"
+    basis_url = "https://shop.codefever.be/collections/all"
     producten = []
 
     for page_num in range(1, 3):
@@ -28,7 +28,7 @@ def haal_producten_op():
             link_element = card.select_one("a")
             titel = link_element.text.strip()
             href = link_element["href"].strip()
-            link = "https://shop.codefever.rocks" + href
+            link = "https://shop.codefever.be" + href
             prijs_element = card.select_one(".price-item--last")
             prijs = prijs_element.text.strip()
             producten.append(Product(titel, link, prijs))
